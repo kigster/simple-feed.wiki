@@ -29,7 +29,18 @@ class Post
 end
 ```
 
-Then use `#simple_feed_id` to save as a `Value`, in `#store(value: ...)`. 
+Then use `#simple_feed_id` to save as a `Value`, in `#store(value: ...)`. Upon retrieving a value from the SimpleFeed, you would read the result and instantiate an object by calling eg. 
+
+```ruby
+class Post
+  def self.news_feed_for(user)
+    activity = SimpleFeed.feed(:news).activity(user.id)
+    events = activity.paginate(page: 1)
+    events.map do |event|
+    self.class.from_simple_feed_id(event)
+  end
+end
+```
 
 ### Persisting Events: Using a Polymorphic `EVENTS` Table with SimpleFeed
 

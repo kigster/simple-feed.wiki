@@ -1,4 +1,4 @@
-# SimpleFeed
+
 
 For a real-world implementation scenario, you are expected to have a high-availability Redis instance available in your application environment. 
 

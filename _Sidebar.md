@@ -1,3 +1,7 @@
 ## Table of Contents
 
- * [Background](https://github.com/kigster/simple-feed/wiki/Background-on-Implementation-Approaches)
+ * [Definitions](https://github.com/kigster/simple-feed/wiki/What-is-an-activity-feed%3F)
+ * [Goals](https://github.com/kigster/simple-feed/wiki/Library-Implementation-Goals)
+ * [The Problem &amp; Approaches](https://github.com/kigster/simple-feed/wiki/Background-on-Implementation-Approaches)
+ * [Events](https://github.com/kigster/simple-feed/wiki/How-to-Store-Events-in-SimpleFeed)
+ * [Case Study: Twitter™ Clone](https://github.com/kigster/simple-feed/wiki/Implementing-Twitter%E2%84%A2-Clone-with-SimpleFeed)

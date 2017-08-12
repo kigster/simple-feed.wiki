@@ -2,8 +2,8 @@
 
 From the library perspective, the only thing you can store as a `value:` is of data-type `String`, which is necessarily associated with a score of type `Double`. You can provide a custom score in the `at: ` argument of `#store`, but without this argument the current timestamp will be used by the default.
 
- * Most common application for the `score` field is the current **timestamp**, but other uses are possible.
- * There is no such as thing as the _most common_ `value`. 
+ * While the most common use for the `score` is as a (current) **timestamp**, other uses are possible.
+ * The `value` is always custom — based on the implementation. It represents your way of serializing the events.
 
 This is because how you store your events is up to you, the developer, to decide.
 

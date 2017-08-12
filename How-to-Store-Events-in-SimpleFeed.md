@@ -3,6 +3,7 @@
 From the library perspective, the only thing you can store as a `value:` is of data-type `String`, which is necessarily associated with a score of type `Double`. You can provide a custom score in the `at: ` argument of `#store`, but without this argument the current timestamp will be used by the default.
 
  * While the most common use for the `score` is as a (current) **timestamp**, other uses are possible.
+
  * The `value` is always custom — based on the implementation. It represents your way of serializing the events.
 
 This is because how you store your events is up to you, the developer, to decide.
@@ -12,6 +13,7 @@ Having said that, here are some considerations:
 ### Considerations for Event Serialization
 
  * the less you store the more a single-instance Redis backend can scale up without having to be sharded
+
  * the less you store the faster network interactions will be with the feed, and less likely it will become a point of contention
  * the less you store in SimpleFeed, the more you, probably, will need to fetch in addition to what SimpleFeed already returns, i.e. in order to show the user their activity full with the name of the authors, comments, etc.
 

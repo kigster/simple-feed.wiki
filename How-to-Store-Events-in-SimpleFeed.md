@@ -23,10 +23,13 @@ For example,
 require 'base64'
 class Post
   def simple_feed_id
-    @simple_feed_id ||= Base64.encode64(Array(id).pack('C*'))
+    @simple_feed_id ||= 'po.' + Base64.encode64(Array(id).pack('C*'))
+
   end
   def self.from_simple_feed_id(encoded)
-    self.find_by_id(Base64.decode64(encoded).unpack("C*"))
+    if encoded.start_with?('po.')
+      self.find_by_id(Base64.decode64(encoded[3..-1]).unpack("C*"))
+    end
   end 
 end
 ```

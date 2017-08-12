@@ -33,9 +33,9 @@ For more information about various types of feed, and the typical architectures 
  - ["How would you go about building an activity feed like Facebook?"](https://hashnode.com/post/architecture-how-would-you-go-about-building-an-activity-feed-like-facebook-cioe6ea7q017aru53phul68t1/answer/ciol0lbaa02q52s530vfqea0t) by [Lee Byron](https://hashnode.com/@leebyron).
  - ["Feeding Frenzy: Selectively Materializing Users’ Event Feeds"](http://jeffterrace.com/docs/feeding-frenzy-sigmod10-web.pdf) (Yahoo! Research paper).
 
-## Overview
+## Library Goals
 
-The feed library aims to address the following goals:
+The SimpleFeed ruby library aims to accomplish the following design goals:
 
 * To define a minimalistic API for a typical event-based simple feed, without tying it to any concrete provider implementation
 * To make it easy to implement and plug in a new type of provider, eg. using *Couchbase* or *MongoDB*
@@ -43,15 +43,13 @@ The feed library aims to address the following goals:
 * To support multiple simple feeds within the same application, but used for different purposes, eg. simple feed of my followers, versus simple feed of my own actions.
 * To support per-user read and unread counts that can be shown in user's "new messages" widgets
 
-### Birds-Eye View on the API
-
-#### Redis & Activity
+## High-level look at the API
 
 For a real-world implementation scenario, you are expected to have a high-availability Redis instance available in your application environment. This Redis instance will be used to store each individual user's activity feeds. SimpleFeed stores events in an [Ordered Set](https://redislabs.com/ebook/part-2-core-concepts/chapter-3-commands-in-redis/3-5-sorted-sets/) data type of Redis, one for each user. To "render" or "display" this user's feed, a developer must simply instantiate the user's `Activity` object by calling `#activity` on the Feed instance, and then query it via the `#paginate` API method.
 
-#### Implementing Twitter
+#### Example. Implementing a Twitter&trade; Clone
 
-To demonstrate, consider an example, such as publishing events on a Social Network similar to Twitter. The events are pushed to the follower's activity streams as soon as they are published by the authors. The relationship between the author and their followers is left for the implementation to the developer using this library. You are expected to identify what "user" means in your Use Case, and pass their ID as the key to a unique activity stream.
+To demonstrate features of this library with a well-understood example, consider a Use Case of story posting on a Social Network similar to Twitter&trade;. The events are pushed to the follower's activity streams as soon as they are published by the authors. The relationship between the author and their followers is left for the implementation to the developer using this library. You are expected to identify what "user" means in your Use Case, and pass their ID as the key to a unique activity stream.
 
 ##### Non-User Activity Streams
 

@@ -2,6 +2,7 @@
 To demonstrate features of this library with a well-understood example, consider a Use Case of story posting on a Social Network similar to Twitter&trade;.
 
  * The events are pushed to the follower's activity streams as soon as they are published by the authors. 
+
  * Followers who access their feed sometime later, will see the new story added to their feed, eventually.
  * We'll assume that, while we do want the events to appear in follower's feeds as quickly as possible, we place a higher value on ensuring that we serve individual activity streams to users very quickly: in near-constant time regardless of the size of the user-base. This is exactly the Use Case well-served by this library.
 

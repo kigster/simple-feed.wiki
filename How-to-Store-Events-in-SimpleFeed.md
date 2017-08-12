@@ -24,8 +24,7 @@ class Post
     @simple_feed_id ||= Base64.encode64(Array(id).pack('C*'))
   end
   def self.from_simple_feed_id(encoded)
-    self.find(Base64.decode64(encoded).unpack("C*")
-   
+    self.find_by_id(Base64.decode64(encoded).unpack("C*"))
   end 
 end
 ```

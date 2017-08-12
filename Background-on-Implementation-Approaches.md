@@ -1,5 +1,5 @@
 
-## Background 
+## What are we optimizing for? 
 
 Building a personalized activity feed tends to be a challenging task, due to the diversity of event types that it often includes, the personalization requirement, and the need for it to often scale to very large numbers of concurrent users.  Therefore common implementations tend to focus on either:
 

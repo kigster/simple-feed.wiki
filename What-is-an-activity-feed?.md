@@ -1,4 +1,4 @@
-## "Formal" Definition
+## **Activity Stream, Feed, etc**
 
 Activity feed (also known as the Activity Stream) is a visual representation of a time-ordered, reverse chronological list of events which can be:
 

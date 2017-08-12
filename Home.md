@@ -1,16 +1,6 @@
 # SimpleFeed
 
-## Library Goals
 
-The SimpleFeed ruby library aims to accomplish the following design goals:
-
-* To define a minimalistic API for a typical event-based simple feed, without tying it to any concrete provider implementation
-* To make it easy to implement and plug in a new type of provider, eg. using *Couchbase* or *MongoDB*
-* To provide a scalable default provider implementation using Redis, which can support millions of users via data sharding by user
-* To support multiple simple feeds within the same application, but used for different purposes, eg. simple feed of my followers, versus simple feed of my own actions.
-* To support per-user read and unread counts that can be shown in user's "new messages" widgets
-
-## High-level look at the API
 
 For a real-world implementation scenario, you are expected to have a high-availability Redis instance available in your application environment. This Redis instance will be used to store each individual user's activity feeds. SimpleFeed stores events in an [Ordered Set](https://redislabs.com/ebook/part-2-core-concepts/chapter-3-commands-in-redis/3-5-sorted-sets/) data type of Redis, one for each user. To "render" or "display" this user's feed, a developer must simply instantiate the user's `Activity` object by calling `#activity` on the Feed instance, and then query it via the `#paginate` API method.
 

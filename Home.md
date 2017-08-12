@@ -4,7 +4,7 @@
 
 ## What is an activity feed?
 
-Activity feed is a visual representation of a time-ordered, reverse chronological list of events which can be:
+Activity feed (also known as the Activity Stream) is a visual representation of a time-ordered, reverse chronological list of events which can be:
 
 * personalized for a given user or a group, or global
 * aggregated across several actors for a similar event type, eg. "John, Mary, etc.. followed George"

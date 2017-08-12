@@ -1,14 +1,40 @@
-### How to Represent Events in SimpleFeed
+### Understanding the `Score` and the `Value`
 
-From the library perspective, the only thing you can store as a `Value` is a string, which is necessarily associated with a double `Score` when its stored. Most common application for the `Score` field is a timestamp (it's also the default, if you do not pass the score yourself). But there is no such as thing as the most common `Value`. This is because how you store your events is up to you, the developer, to decide.
+From the library perspective, the only thing you can store as a `Value` is of data-type `String`, which is necessarily associated with a `Score` of type `Double` when stored. 
+
+ * Most common application for the `Score` field is the current **timestamp** (it's also the default — i.e. if you do not pass the score yourself). 
+ * But there is no such as thing as the most common `Value`. This is because how you store your events is up to you, the developer, to decide.
 
 Having said that, here are some considerations:
 
+### Considerations for Event Serialization
+
  * the less you store the more a single-instance Redis backend can scale up without having to be sharded
  * the less you store the faster network interactions will be with the feed, and less likely it will become a point of contention
- * the less you store in SimpleFeed, the more you probably will have to fetch in addition to what SimpleFeed returns, to show the user their activity.
+ * the less you store in SimpleFeed, the more you, probably, will need to fetch in addition to what SimpleFeed already returns, i.e. in order to show the user their activity full with the name of the authors, comments, etc.
 
-With that in mind, imagine that we are building an application where most objects in the system have a database identifier field, specifically — the table of events. We created this polymorphic `EVENTS` table to records all interesting events that happened, associated only with their producer and not with the consumers (i.e. followers). This is easy and relatively cheap (up to a point) implement, and ensures you have an authoritative list of events in your system, and you can always re-generate user activity in SimpleFeed, should you need to.
+With that in mind, imagine that we are building an application where most objects in the system have a database identifier field. If we must store various types of models as events, we can choose a custom serialization scheme where we reserve one or two letters for the model name, then a dot, then the database ID — as a long integer that's converted to a base of 64 string.
+
+For example,
+
+```ruby
+require 'base64'
+class Post
+  def simple_feed_id
+    @simple_feed_id ||= Base64.encode64(Array(id).pack('C*'))
+  end
+  def self.from_simple_feed_id(encoded)
+    self.find(Base64.decode64(encoded).unpack("C*")
+   
+  end 
+end
+```
+
+Then use `#simple_feed_id` to save as a `Value`, in `#store(value: ...)`. 
+
+### Persisting Events: Using a Polymorphic `EVENTS` Table with SimpleFeed
+
+ We created this polymorphic `EVENTS` table to records all interesting events that happened, associated only with their producer and not with the consumers (i.e. followers). This is easy and relatively cheap (up to a point) implement, and ensures you have an authoritative list of events in your system, and you can always re-generate user activity in SimpleFeed, should you need to.
 
 Now, all you have to store in the `Value` is the database ID of the event. You can even store it as a base64-encoded number, for additional compactness.
 

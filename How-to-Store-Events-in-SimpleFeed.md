@@ -37,7 +37,8 @@ class Post
     activity = SimpleFeed.feed(:news).activity(user.id)
     events = activity.paginate(page: 1)
     events.map do |event|
-    self.class.from_simple_feed_id(event)
+      self.class.from_simple_feed_id(event)
+    end
   end
 end
 ```

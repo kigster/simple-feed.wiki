@@ -32,7 +32,7 @@ end
 
 The above design supports various kinds of event producers, not just a *User*. For example, a marketplace application may have a *Store* be a producer of events, distributed to store's followers. Or it could be a *Tag* that became popular. This design provides great flexibility, in terms of supporting various types of event producers. 
 
-On the other hand, in your application *User* is the only entity that produces events, it might be simpler to replace `producer_id` with `user_id`, and remove `producer_type`. 
+On the other hand, if your application is such that a *User* is the only entity that can produce events, then it might be simpler to replace `producer_id` with `user_id`, and remove `producer_type`. 
 
 The `target` of an event is an object such a comment, or another user, or a store, etc. How exactly you render the text of events is up to you. The above scheme can be used to create a consistent event structure, which can be automatically rendered by all of your view layers, such as a mobile app, or a web site, simply based on some agreed rules.
 

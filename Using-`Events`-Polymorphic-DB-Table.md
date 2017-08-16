@@ -1,7 +1,39 @@
 
 ### Persisting Events in the Database
 
-In another approach, we could have created a polymorphic table `Events` — to records all interesting events that have happened, _associated only with their producer_, and not with the event consumers (i.e. followers). This is because it would require only a single row in the `Events` table, while also storing each follower _per event_ would get extremely expensive fast. 
+In another approach, we could have created a polymorphic table `Events` — to records all interesting events that have happened, _associated only with their producer_, and not with the event consumers (i.e. followers). This is because it would require only one row in the `Events` table per event, which can scale well. On the other hand, storing each follower association _per event_ would get extremely expensive fast, imagine a user with 1M followers — that would mean 1M rows inserted. Not good!
+
+#### Events Table
+
+```ruby
+class CreateEvents < ActiveRecord::Migration
+  def up
+    create_table :events do |t|
+      t.bigint :producer_id
+      t.string :producer_type
+      t.string :action
+      t.bigint :target_id
+      t.string :target_type
+      t.string :body
+      t.timestamps
+    end
+
+    add_index :events, :producer_id, :producer_type
+    add_index :events, :target_id, :target_type 
+
+    execute 'ALTER TABLE events ALTER COLUMN id SET DATA TYPE bigint'
+  end
+  def down
+    drop_table :events
+  end
+end
+```
+
+The above table allows the producer of the event be not just a particular User, but also other entities in your system. For example, a marketplace application may have a Store be a producer of events, distributed to store's followers. Or it could be a tag that became popular. This creates a lot of flexibility in types of event producers that this design can support. On the other hand, if your system only has users produce events, it might be simpler to replace `producer_id` with `user_id`, and remove `producer_type`. 
+
+The `target` of an event is an object such a comment, or another user, or a store, etc. How exactly you render the text of events is up to you, but this structure is suggested as a way to create a structure that can be automatically rendered by all of your view layers, such as a mobile app, or a web site, etc.
+
+#### Discussion
 
 This approach provides a nice balance:
 

@@ -9,19 +9,20 @@ In another approach, we could have created a polymorphic table `Events` — to r
 class CreateEvents < ActiveRecord::Migration
   def up
     create_table :events do |t|
-      t.bigint :producer_id
-      t.string :producer_type
-      t.string :action
-      t.bigint :target_id
-      t.string :target_type
-      t.string :body
-      t.timestamps
+      t.bigint    :producer_id
+      t.string    :producer_type
+      t.string    :action
+      t.bigint    :target_id
+      t.string    :target_type
+      t.string    :body
+      t.datetime  :created_at
     end
 
     add_index :events, :producer_id, :producer_type
     add_index :events, :target_id, :target_type 
 
     execute 'ALTER TABLE events ALTER COLUMN id SET DATA TYPE bigint'
+    execute 'ALTER TABLE events ALTER COLUMN created_at SET DEFAULT now()'
   end
   def down
     drop_table :events
@@ -29,9 +30,15 @@ class CreateEvents < ActiveRecord::Migration
 end
 ```
 
-The above table allows the producer of the event be not just a particular User, but also other entities in your system. For example, a marketplace application may have a Store be a producer of events, distributed to store's followers. Or it could be a tag that became popular. This creates a lot of flexibility in types of event producers that this design can support. On the other hand, if your system only has users produce events, it might be simpler to replace `producer_id` with `user_id`, and remove `producer_type`. 
+The above design supports various kinds of event producers, not just a *User*. For example, a marketplace application may have a *Store* be a producer of events, distributed to store's followers. Or it could be a *Tag* that became popular. This design provides great flexibility, in terms of supporting various types of event producers. 
 
-The `target` of an event is an object such a comment, or another user, or a store, etc. How exactly you render the text of events is up to you, but this structure is suggested as a way to create a structure that can be automatically rendered by all of your view layers, such as a mobile app, or a web site, etc.
+On the other hand, in your application *User* is the only entity that produces events, it might be simpler to replace `producer_id` with `user_id`, and remove `producer_type`. 
+
+The `target` of an event is an object such a comment, or another user, or a store, etc. How exactly you render the text of events is up to you. The above scheme can be used to create a consistent event structure, which can be automatically rendered by all of your view layers, such as a mobile app, or a web site, simply based on some agreed rules.
+
+Of course, depending on your application, you may have to add more columns to this table. 
+
+Also notice that this table does not have `updated_at`. This is because events should ideally be an **append-only table**. Once event occured, the only operation available on that event is _SELECT_ or _DELETE_. 
 
 #### Discussion
 

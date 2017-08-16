@@ -140,11 +140,21 @@ RSpec.describe Example::Post do
     end
   end
 end
-
-
 ```
 
-Then use `#simple_feed_id` to save as a `Value`, in `#store(value: ...)`. Upon retrieving a value from the SimpleFeed, you would read the result and instantiate an object by calling eg. 
+This spec, of course, passes:
+
+```bash
+ 1 ❯ be rspec .
+.................
+
+Finished in 0.00604 seconds (files took 0.07437 seconds to load)
+17 examples, 0 failures
+```
+
+### Restoring Objects from Serialized Format
+
+Then use `#compressed_id` to save as a `Value`, in `#store(value: ...)`. Upon retrieving a value from the SimpleFeed, you would read the result and instantiate an object by calling eg. 
 
 ```ruby
 class Post
@@ -152,7 +162,7 @@ class Post
     activity = SimpleFeed.feed(:news).activity(user.id)
     events = activity.paginate(page: 1)
     events.map do |event|
-      self.class.from_simple_feed_id(event)
+      self.new(self.decompress_id(event))
     end
   end
 end
